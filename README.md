@@ -1,8 +1,8 @@
-# CatChess V2-pro
+# CatChess V2-pro-sparse-activation
 
-CatChess V2-pro —— 面向中国象棋（Xiangqi）的超稀疏激活树价值网络 UCI 引擎，总参数 **2,488,480**，每次评估只激活 **1/16 个专家（6.25%）**，单次激活参数 **133,222**。
+CatChess V2-pro-sparse-activation —— 面向中国象棋（Xiangqi）的超稀疏激活树价值网络 UCI 引擎，总参数 **2,488,480**，每次评估只激活 **1/16 个专家（6.25%）**，单次激活参数 **133,222**。
 
-本仓库是 CatChess V2-pro 的单独发布仓库，包含完整模型权重、验证/对弈报告、以及提前编译好的 Windows x64 可执行文件。V2-flash 发布在独立仓库 `CatChess-V2-flash`，二者不混放。
+本仓库是 CatChess V2-pro-sparse-activation 的单独发布仓库，包含完整模型权重、验证/对弈报告、以及提前编译好的 Windows x64 可执行文件。V2-flash 发布在独立仓库 `CatChess-V2-flash`，二者不混放。
 
 ## 文件与校验
 
