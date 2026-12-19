@@ -1,0 +1,58 @@
+{
+  "evaluator": "AVX-512BW/VNNI exact int16 sparse head (input*512, weight*4096), 8 threads Lazy SMP, 256MiB shared TT",
+  "sha256": "66d0b132b59685ff93d24e735c286135060e938f0e07b55aab17a7e50b963fd1",
+  "depthMeasurements8ThreadStartpos": {
+    "at200ms": {
+      "timeMs": 205,
+      "depth": 9,
+      "nps": 1016507,
+      "nodes": 208384,
+      "score": 67
+    },
+    "at500ms": {
+      "timeMs": 503,
+      "depth": 10,
+      "nps": 966998,
+      "nodes": 486400,
+      "score": 55
+    },
+    "at1000ms": {
+      "timeMs": 1005,
+      "depth": 14,
+      "nps": 1025528,
+      "nodes": 1030656,
+      "score": 39
+    }
+  },
+  "weights": "weights/sparse_tree_pro.bin",
+  "match92vsV64": {
+    "losses": 12,
+    "note": "Initial threshold-5 variant was tactically weak (fixed-d8 30.98%); moved sparse activation/deep LMR to depth>=10 and reran all 92 games.",
+    "draws": 59,
+    "mode": "untimed fixed depth 8",
+    "pairedBootstrap95": [
+      0.5,
+      0.6033
+    ],
+    "wins": 21,
+    "games": 92,
+    "scorePct": 54.89,
+    "elapsedSeconds": 177,
+    "openings": 46,
+    "threadsEach": 1,
+    "record": "match/v2pro_safe_vs_v64_untimed_d8_92g.json"
+  },
+  "engine": "CatChess-V2-pro",
+  "oneThreadExecutable": "tools/CatChess-V2-pro-1t.exe",
+  "executable": "tools/CatChess-V2-pro.exe",
+  "oneThreadSha256": "91bbd24a737c17c75358cef8111c9a90b0428b231b42ad2882bc39a5f70d8760",
+  "nodeSparseActivation": {
+    "midWidth": "depth 10..11: at most 5 quiet children active",
+    "forcedMoves": "captures and checks always active",
+    "deepLmr": "depth>=10 extra LMR, fail-high full-depth re-search",
+    "activeFromDepth": 10,
+    "shallow": "depth<10: full normal search/pruning (no sparse cap, no extra deep LMR)",
+    "iterativeDeepening": "skip odd depths above 10 (10->12->14...)",
+    "deepWidth": "depth>=12: at most 3 quiet children active"
+  }
+}
