@@ -11,6 +11,7 @@ CatChess V2-pro-sparse-activation —— 面向中国象棋（Xiangqi）的超�
 | `v64_weights.h` | 共享表示权重（Shared 60,480 + Palace 272,160 + Relation 24,192 + Bias 96 = 356,928 参数；继承自 V6.2 v64，旧稠密头数组在 V2-pro 中不使用） | 1,286,458 | `754e7f84f1eeded3ce8cc1d8e5558b65d30b1b23c76a4dc25bc7f157d613ded5` |
 | `v2pro_weights.bin` | 16 个路由叶专家权重（每叶 `main280 + geo180 = hidden460`；文件头 20 B + 16 × 269,208 B） | 4,307,348 | `003a771af81e45f58e30cf89061a5e8d4c5031f4df1994f819a7f67cf21a2bbd` |
 | `v2pro_report.json` | V2-pro 架构/数据/验证与 92 局对弈报告 | 1,918 | `dfdd9d22602c225943b05010d7ba002d42910bb25eb77e36ab2645baa35a395e` |
+| `v2pro_8t_vs_v2flash_timed100_92g.json` | V2-pro 默认 8 线程 vs V2-flash 等时 100ms 不限深度 92 局完整记录 | 278638 | `b7e595206c744de060a03e8e2fa7e35409182e7a02360fbf2f19d1ca272e15f0` |
 | `CatChess-V2-pro.exe` | Windows x64 UCI 可执行文件（默认 8 线程，AVX-512BW/VNNI，权重已内嵌） | 11,942,400 | `66d0b132b59685ff93d24e735c286135060e938f0e07b55aab17a7e50b963fd1` |
 | `CatChess-V2-pro-1t.exe` | 单线程对弈版（便于多局并行测试，搜索与 8 线程版同源） | 11,936,768 | `91bbd24a737c17c75358cef8111c9a90b0428b231b42ad2882bc39a5f70d8760` |
 | `CatChess-V2-pro-windows-x64.zip` | Windows x64 打包文件（含两个 exe 与许可证文件） | 8,805,294 | `b1f19ba48dd9b84c9abe0062b5dc51f499578656e2b9c182c050468dbb8fc1fc` |
@@ -56,6 +57,15 @@ CatChess V2-pro-sparse-activation —— 面向中国象棋（Xiangqi）的超�
 
 92 局用时 177 秒；完整记录在报告仓库的 `match/` 数据中，汇总见 `v2pro_report.json`。此前把稀疏激活/LMR 阈值设在 5 层会污染浅层搜索，固定深度 8 仅 30.98%；把阈值移到 `depth >= 10` 后全量重赛得到 54.89%。
 
+### 等时 92 局 vs V2-flash（100ms 不限深度，V2-pro 默认 8 线程）
+
+| 对局 | 胜 / 和 / 负（V2-pro） | 得分率 | 配对 Bootstrap 95% CI |
+| --- | ---: | ---: | ---: |
+| 限时 100ms 不限深度，92 局（46 开局 × 红黑互换；V2-pro 默认 8 线程 vs V2-flash 单线程） | **32 / 53 / 7** | **63.59%** | **[58.15%, 69.02%]** |
+
+- 第 1 批 46 局：18 胜 27 和 1 负 = 68.48%；第 2 批 46 局：14 胜 26 和 6 负 = 58.70%。
+- 总用时 627.8 秒；完整 92 局记录见 `v2pro_8t_vs_v2flash_timed100_92g.json`。
+- 对照：同一时间规则下若把 V2-pro 限制为单线程（`CatChess-V2-pro-1t.exe`），仅 9 胜 43 和 40 负 = 33.15%，说明 V2-pro 的优势依赖默认 8 线程多线程搜索。
 ## 训练数据来源与皮卡鱼声明
 
 本模型的训练数据中包含**来自皮卡鱼的蒸馏评估标签**，具体使用的教师为：
